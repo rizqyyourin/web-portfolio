@@ -5,7 +5,7 @@ import { satoshi } from './fonts';
 const SITE_URL = 'https://yourin.my.id';
 const TITLE = 'Ahmad Rizqy Yourin: Fullstack Developer';
 // 151 characters, so Google shows the whole description instead of truncating it.
-const DESCRIPTION = 'Fullstack developer in Jakarta building thoughtful interfaces and reliable systems with Next.js, Laravel, and Go. See my projects, stack, and services.';
+const DESCRIPTION = 'Fullstack developer in Jakarta building thoughtful interfaces and reliable systems with Next.js, Laravel, and Go. See my experience, stack, and services.';
 // Cloudflare Web Analytics site token. It belongs to the existing Web Analytics site for
 // yourin.my.id, so the beacon is written into the HTML instead of relying on the zone's
 // automatic injection.

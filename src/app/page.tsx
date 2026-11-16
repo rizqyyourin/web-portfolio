@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ComponentType, CSSProperties } from 'react';
 import Image, { type ImageProps } from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, Code, Database, DownloadSimpleIcon, EnvelopeSimpleIcon, GithubLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, List, PaperPlaneTilt, Play, Stack, ThreadsLogoIcon, Wrench, X } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, Briefcase, Check, Code, Database, DownloadSimpleIcon, EnvelopeSimpleIcon, GithubLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, List, PaperPlaneTilt, Play, Stack, ThreadsLogoIcon, Wrench, X } from '@phosphor-icons/react';
 import { SiCodeigniter, SiCss, SiCursor, SiDocker, SiEslint, SiFreecodecamp, SiGit, SiGithubcopilot, SiGithubactions, SiGo, SiHtml5, SiJavascript, SiKubernetes, SiLaravel, SiMysql, SiNextdotjs, SiNodedotjs, SiNuxt, SiOpencode, SiPhp, SiPostgresql, SiPostman, SiReact, SiRedis, SiSocket, SiSwagger, SiTypescript, SiVuedotjs } from '@icons-pack/react-simple-icons';
 import { skills } from '@/lib/portfolio';
 import { freeCodeCamp } from '@/lib/freecodecamp';
@@ -16,10 +16,16 @@ const GITHUB_URL = 'https://github.com/rizqyyourin';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/rizqyyourin';
 const INSTAGRAM_URL = 'https://www.instagram.com/rizqyyourin';
 const THREADS_URL = 'https://www.threads.net/@rizqyyourin';
-const featuredProjects = [
-  { name: 'Kohi Cafe', description: 'F&B CMS website built with Next.js', image: '/images/cafe.webp', url: 'https://cafe.yourin.my.id', className: 'project-cafe', detail: 'A cafe website with a content management system, built with Next.js.' },
-  { name: 'QPAY', description: 'AI-assisted POS website, built with Laravel', image: '/images/qpay.webp', url: 'https://qpay.yourin.my.id', className: 'project-qpay', detail: 'An AI-assisted point-of-sale website built with Laravel.' },
-  { name: 'Ticketin', description: 'Customer experience inspired by my latest work', image: '/images/ticketin.webp', url: 'https://ticketin.yourin.my.id', className: 'project-ticket', detail: 'A customer experience project inspired by my latest work.' },
+type ExperienceItem = {
+  role: string;
+  company: string;
+  period: string;
+};
+
+// Newest first, so the timeline reads top to bottom like the CV.
+const experience: ExperienceItem[] = [
+  { role: 'Fullstack Developer Intern', company: 'PT. Solusi Tiga Selaras (Solutif)', period: 'Dec 2025 – Jun 2026' },
+  { role: 'Fullstack Developer Intern', company: 'PT. Bintang Pelajar', period: 'Jan 2024 – Feb 2024' },
 ];
 const services = [
   {
@@ -281,7 +287,7 @@ export default function Home() {
       <header className="site-header">
         <a className="traffic-lights" href="#about" aria-label="Back to introduction"><span /><span /><span /></a>
         <nav className="desktop-navigation" aria-label="Main navigation">
-          <a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer">My CV</a><a href="mailto:rizqyyourin6@gmail.com">Contact</a>
+          <a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer">My CV</a><a href="mailto:rizqyyourin6@gmail.com">Contact</a>
         </nav>
         <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={`${menuOpen ? 'Close' : 'Open'} navigation menu`} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
           {menuOpen ? <X size={19} /> : <List size={20} />}
@@ -289,7 +295,7 @@ export default function Home() {
         <AnimatedThemeToggler />
         <AnimatePresence initial={false}>
           {menuOpen && <motion.nav id="mobile-navigation" className="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} inert={!menuOpen} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>My CV</a><a href="mailto:rizqyyourin6@gmail.com" onClick={() => setMenuOpen(false)}>Contact</a>
+            <a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>My CV</a><a href="mailto:rizqyyourin6@gmail.com" onClick={() => setMenuOpen(false)}>Contact</a>
           </motion.nav>}
         </AnimatePresence>
       </header>
@@ -308,14 +314,28 @@ export default function Home() {
           <div className="profile-photo-frame reveal-up" style={{ animationDelay: '0.24s' }}><SkeletonImage className="profile-photo" src="/images/profile.webp" alt="Ahmad Rizqy Yourin" width={1100} height={917} priority fallbackLabel="Photo unavailable" /></div>
         </section>
 
-        <section className="projects-section" id="projects" aria-labelledby="projects-title">
-          <motion.h2 id="projects-title" {...scrollReveal()}>Built Projects</motion.h2>
-          <div className="project-grid">
-            {featuredProjects.map((item, index) => <motion.a className="project-card" key={item.name} href={item.url} target="_blank" rel="noreferrer" aria-label={`Visit ${item.name}`} {...scrollReveal(index * 0.16)}>
-              <span className={`project-cover ${item.className}`}><SkeletonImage className="project-image" src={item.image} alt={`${item.name} project preview`} fill sizes="(max-width: 640px) 100vw, 33vw" fallbackLabel="Preview unavailable" /><ArrowUpRight className="project-arrow" size={20} /></span>
-              <span className="project-name">{item.name}</span><span className="project-description">{item.description}</span>
-            </motion.a>)}
-          </div>
+        <section className="experience-section" id="experience" aria-labelledby="experience-title">
+          <motion.div className="experience-heading" {...scrollReveal()}>
+            <h2 id="experience-title">Experience</h2>
+            <a className="quiet-link" href={RESUME_URL} target="_blank" rel="noreferrer">More detail in my CV <ArrowUpRight size={15} /></a>
+          </motion.div>
+          <motion.div className="experience-card" {...scrollReveal(0.1)}>
+            <div className="experience-open">
+              <span className="experience-open-icon" aria-hidden="true"><Briefcase size={24} weight="regular" /></span>
+              <h3>Open for opportunity</h3>
+            </div>
+            <ol className="experience-timeline">
+              <li className="experience-lead">
+                <span className="experience-dot" aria-hidden="true" />
+                <div className="experience-entry"><h3>1+ year experience</h3></div>
+              </li>
+              {experience.map(item => <li className="experience-item" key={`${item.company}-${item.period}`}>
+                <span className="experience-dot" aria-hidden="true" />
+                <div className="experience-entry"><h3>{item.role}</h3><p>{item.company}</p></div>
+                <span className="experience-period">{item.period}</span>
+              </li>)}
+            </ol>
+          </motion.div>
         </section>
 
         <section className="services-section" id="services" aria-labelledby="services-title">

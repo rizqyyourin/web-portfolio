@@ -1,6 +1,6 @@
 # Ahmad Rizqy Yourin — Portfolio
 
-Personal portfolio for Ahmad Rizqy Yourin, a fullstack developer based in Jakarta. The page is framed as a rounded, macOS-inspired window: a two-column introduction with a profile photo, three featured projects, a freelance service card for Fastwork, three embedded Threads posts, a grouped tech stack, and freeCodeCamp and GitHub progress panels.
+Personal portfolio for Ahmad Rizqy Yourin, a fullstack developer based in Jakarta. The page is framed as a rounded, macOS-inspired window: a two-column introduction with a profile photo, an experience timeline, a freelance service card for Fastwork, three embedded Threads posts, a grouped tech stack, and freeCodeCamp and GitHub progress panels.
 
 The site is a **Next.js static export** served as Cloudflare Workers static assets at [yourin.my.id](https://yourin.my.id).
 
@@ -58,7 +58,7 @@ Rolling back means deleting both custom domains and adding `A` records for `your
 ## Sections
 
 - **Introduction** (`#about`) — name, a two-paragraph summary, actions to open the LinkedIn profile or the CV, and the profile photo.
-- **Built Projects** (`#projects`) — Kohi Cafe, QPAY, and Ticketin. Each card links to its live site.
+- **Experience** (`#experience`) — one card with a newest-first timeline of the two Fullstack Developer internships (role, place, period), and a top-right link to the full CV for the details.
 - **Freelance Services** (`#services`) — a Fastwork service card for AI chatbot implementation, with the demo video poster, package highlights, and the promotional price.
 - **Threads** — three posts rendered through the Threads embed script.
 - **Tech Stack** — frontend, backend, database, and tools & deployment groups, each with a mark per technology.
@@ -69,7 +69,7 @@ Rolling back means deleting both custom domains and adding `A` records for `your
 
 - The theme toggle in the header switches light and dark, stores the choice under `portfolio-theme`, and animates the change with a circular view transition where the browser supports it.
 - Mobile navigation opens from the header, closes on Escape, and returns focus to the toggle button.
-- Hero elements enter on load; each section reveals once on scroll. Project cards and stack groups add restrained hover feedback.
+- Hero elements enter on load; each section reveals once on scroll. Stack groups add restrained hover feedback.
 - Images show a skeleton while loading and a text fallback if they fail to load.
 - The service media shows a poster image and only loads the privacy-friendly YouTube embed after the play button is pressed.
 - Threads embeds track their own load state and fall back to a plain "View on Threads" link.
@@ -86,7 +86,7 @@ At runtime the page loads the Threads embed script from `threads.com` and the Cl
 
 - `next.config.ts`: static export (`output: 'export'`) and `images.unoptimized`, because a static export has no image optimizer.
 - `wrangler.jsonc`: Worker name and the `out/` assets directory, with `404-page` not-found handling.
-- `src/app/page.tsx`: page composition, reveal animations, and the project, Threads, and tech stack sections.
+- `src/app/page.tsx`: page composition, reveal animations, and the experience, Threads, and tech stack sections.
 - `src/app/layout.tsx`: metadata, the canonical URL, the JSON-LD `@graph` (Person, WebSite, ProfilePage, Service), the self-hosted font class, and the Web Analytics beacon.
 - `src/app/fonts.ts`, `src/app/fonts/*.woff2`: Satoshi 400/500/700 loaded with `next/font/local`, preloaded and paired with a size-adjusted Arial fallback.
 - `src/app/opengraph-image.tsx`: the 1200×630 social card, generated at build time into `out/opengraph-image` and referenced by `og:image` and `twitter:image`.
@@ -102,12 +102,12 @@ At runtime the page loads the Threads embed script from `threads.com` and the Cl
 - `scripts/fetch-freecodecamp.mjs`, `scripts/fetch-github.mjs`: snapshot each profile; `bun run build` runs both before `next build`.
 - `src/lib/freecodecamp.ts`, `src/lib/github.ts`: generated progress snapshots (summary number and per-day intensity) that the Progress cards render.
 - `tests/portfolio.spec.ts`: Playwright coverage for layout, content, and reveals.
-- `public/images`: the WebP profile photo and project covers. `public/cv`: the CV PDF linked from the header and hero.
+- `public/images`: the WebP profile photo and chatbot preview. `public/cv`: the CV PDF linked from the header and hero.
 - `assets/source`: the full-resolution PNG originals. They stay out of `out/`, so they are never deployed.
 
 ## Content
 
-The name, introduction, profile photo, project covers and links, and the CV PDF come from the owner's material. `src/lib/portfolio.ts` still holds longer project write-ups and the certification list, which the current design does not render.
+The name, introduction, profile photo, chatbot preview, experience entries, and the CV PDF come from the owner's material. `src/lib/portfolio.ts` still holds longer project write-ups and the certification list, which the current design does not render.
 
 The footer year is baked into the HTML at build time, so it refreshes on the next deploy rather than in the browser.
 

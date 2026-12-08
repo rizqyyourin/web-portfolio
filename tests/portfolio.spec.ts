@@ -33,6 +33,9 @@ test('the Web Analytics beacon is served in the page HTML', async ({ page }) => 
 test('Satoshi is self-hosted and applied as the portfolio typeface', async ({ page }) => {
   const requested: string[] = [];
   page.on('request', request => requested.push(request.url()));
+  // The Threads embeds send periodic telemetry beacons, so networkidle never settles with them
+  // loaded. Fonts are unrelated to the embeds, so keep this test deterministic.
+  await page.route(url => url.hostname === 'www.threads.com', route => route.abort());
   await page.goto('/', { waitUntil: 'networkidle' });
 
   const fontFamily = await page.locator('body').evaluate(element =>
@@ -51,7 +54,7 @@ test('Satoshi is self-hosted and applied as the portfolio typeface', async ({ pa
   expect(requested.some(url => url.includes('.woff2'))).toBe(true);
 });
 
-test('portfolio reference layout, navigation, project dialogs and theme work', async ({ page }) => {
+test('portfolio reference layout, navigation and theme work', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
@@ -64,10 +67,16 @@ test('portfolio reference layout, navigation, project dialogs and theme work', a
   const hero = await page.locator('.hero-copy').boundingBox();
   const photo = await page.locator('.profile-photo-frame').boundingBox();
   expect(photo!.x).toBeGreaterThan(hero!.x + hero!.width);
-  await page.getByRole('navigation').getByRole('link', { name: 'Projects', exact: true }).click();
-  await expect(page).toHaveURL(/#projects$/);
-  const projectUrls = { 'Kohi Cafe': 'https://cafe.yourin.my.id', QPAY: 'https://qpay.yourin.my.id', Ticketin: 'https://ticketin.yourin.my.id' };
-  for (const [name, url] of Object.entries(projectUrls)) await expect(page.getByRole('link', { name: `Visit ${name}` })).toHaveAttribute('href', url);
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience', exact: true }).click();
+  await expect(page).toHaveURL(/#experience$/);
+  const experienceSection = page.locator('#experience');
+  await expect(experienceSection.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
+  await expect(experienceSection.locator('.experience-card')).toHaveCount(1);
+  await expect(experienceSection.locator('.experience-item')).toHaveCount(2);
+  await expect(experienceSection.getByRole('heading', { name: 'Fullstack Developer Intern' }).first()).toBeVisible();
+  await expect(experienceSection).toContainText('PT. Solusi Tiga Selaras (Solutif)');
+  await expect(experienceSection).toContainText('PT. Bintang Pelajar');
+  await expect(experienceSection.getByRole('link', { name: 'More detail in my CV' })).toHaveAttribute('href', '/cv/CV ATS_Ahmad Rizqy Yourin_EN.pdf');
   await expect(page.getByRole('link', { name: 'View CV', exact: true })).toHaveAttribute('href', '/cv/CV ATS_Ahmad Rizqy Yourin_EN.pdf');
   await expect(page.getByRole('link', { name: "Let's connect" })).toHaveAttribute('href', 'https://www.linkedin.com/in/rizqyyourin');
   await expect(page.getByRole('link', { name: 'Instagram profile' })).toHaveAttribute('href', 'https://www.instagram.com/rizqyyourin');
@@ -116,10 +125,10 @@ test('theme switch still works without the View Transition API', async ({ page }
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('slow images show skeletons while project links remain usable', async ({ page }) => {
+test('slow images show a skeleton while the page stays usable', async ({ page }) => {
   let releaseImages: (() => void) | undefined;
   const imageGate = new Promise<void>(resolve => { releaseImages = resolve; });
-  await page.route(url => /\/images\/(profile|cafe)\.webp$/.test(url.pathname), async route => {
+  await page.route(url => /\/images\/profile\.webp$/.test(url.pathname), async route => {
     await imageGate;
     await route.continue();
   });
@@ -127,14 +136,12 @@ test('slow images show skeletons while project links remain usable', async ({ pa
   try {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.profile-photo-frame .media-skeleton')).toBeVisible();
-    await expect(page.locator('.project-cover').first().locator('.media-skeleton')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Visit Kohi Cafe' })).toHaveAttribute('href', 'https://cafe.yourin.my.id');
+    await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
   } finally {
     releaseImages?.();
   }
 
   await expect(page.locator('.profile-photo-frame .media-skeleton')).toHaveCount(0);
-  await expect(page.locator('.project-cover').first().locator('.media-skeleton')).toHaveCount(0);
 });
 
 test('Threads cards show loading skeletons and keep source links available', async ({ page }) => {
@@ -156,7 +163,7 @@ test('mobile reflows without overflow and keeps keyboard access', async ({ page 
   const hero = await page.locator('.hero-copy').boundingBox();
   const photo = await page.locator('.profile-photo-frame').boundingBox();
   expect(photo!.y).toBeLessThan(hero!.y);
-  await expect(page.getByRole('link', { name: 'Visit Kohi Cafe' })).toHaveAttribute('href', 'https://cafe.yourin.my.id');
+  await expect(page.locator('.experience-item')).toHaveCount(2);
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -165,7 +172,7 @@ test('mobile reflows without overflow and keeps keyboard access', async ({ page 
 
 test('small mobile keeps useful content width and a compact reading rhythm', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.route('**/threads.com/**', route => route.abort());
+  await page.route(url => url.hostname === 'www.threads.com', route => route.abort());
   await page.goto('/');
 
   const windowBox = await page.locator('.portfolio-window').boundingBox();
@@ -204,8 +211,8 @@ test('mobile navigation uses an accessible hamburger menu', async ({ page }) => 
   await expect(menuButton).toBeFocused();
 
   await menuButton.click();
-  await navigation.getByRole('link', { name: 'Projects', exact: true }).click();
-  await expect(page).toHaveURL(/#projects$/);
+  await navigation.getByRole('link', { name: 'Experience', exact: true }).click();
+  await expect(page).toHaveURL(/#experience$/);
   await expect(navigation).toBeHidden();
 
   await page.setViewportSize({ width: 1024, height: 844 });
@@ -255,15 +262,26 @@ test('freeCodeCamp and GitHub progress panels render activity graphs', async ({ 
 
 test('entrance and scroll reveals finish with readable content', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 600 });
-  await page.route('**/threads.com/**', route => route.abort());
+  await page.route(url => url.hostname === 'www.threads.com', route => route.abort());
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Ahmad Rizqy Yourin' })).toHaveCSS('opacity', '1');
-  await expect(page.getByRole('link', { name: 'Visit Kohi Cafe' })).toHaveCSS('opacity', '0');
-  await page.getByRole('heading', { name: 'Built Projects' }).scrollIntoViewIfNeeded();
-  await page.getByRole('link', { name: 'Visit Kohi Cafe' }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole('link', { name: 'Visit Kohi Cafe' })).toHaveCSS('opacity', '1');
+  await expect(page.locator('.experience-card').first()).toHaveCSS('opacity', '0');
+  await page.getByRole('heading', { name: 'Experience', exact: true }).scrollIntoViewIfNeeded();
+  await page.locator('.experience-card').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('.experience-card').first()).toHaveCSS('opacity', '1');
   await page.getByRole('heading', { name: 'Tech Stack' }).scrollIntoViewIfNeeded();
   await page.locator('.stack-group').first().scrollIntoViewIfNeeded();
   await expect(page.locator('.stack-group').first()).toHaveCSS('opacity', '1');
+});
+
+test('contact section offers email and LinkedIn and the Contact link scrolls to it', async ({ page }) => {
+  await page.goto('/');
+
+  const section = page.locator('#contact');
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '#contact');
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByRole('heading', { name: "Let's work together" })).toBeVisible();
+  await expect(section.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:rizqyyourin6@gmail.com');
+  await expect(section.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/rizqyyourin');
 });

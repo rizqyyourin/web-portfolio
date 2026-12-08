@@ -1,6 +1,6 @@
 # Ahmad Rizqy Yourin — Portfolio
 
-Personal portfolio for Ahmad Rizqy Yourin, a fullstack developer based in Jakarta. The page is framed as a rounded, macOS-inspired window: a two-column introduction with a profile photo, an experience timeline, a freelance service card for Fastwork, three embedded Threads posts, a grouped tech stack, and freeCodeCamp and GitHub progress panels.
+Personal portfolio for Ahmad Rizqy Yourin, a fullstack developer based in Jakarta: a big-type hero with the profile photo, a stat strip, a tech marquee, selected work, experience, a freelance service card for Fastwork, a "building in public" row (GitHub activity, tech stack, Threads posts) and a contact block. The previous design lives on the `legacy/v1` branch.
 
 The site is a **Next.js static export** served as Cloudflare Workers static assets at [yourin.my.id](https://yourin.my.id).
 
@@ -57,45 +57,40 @@ Rolling back means deleting both custom domains and adding `A` records for `your
 
 ## Sections
 
-- **Introduction** (`#about`) — name, a two-paragraph summary, actions to open the LinkedIn profile or the CV, and the profile photo.
-- **Experience** (`#experience`) — one card with a newest-first timeline of the two Fullstack Developer internships (role, place, period), and a top-right link to the full CV for the details.
-- **Freelance Services** (`#services`) — a Fastwork service card for AI chatbot implementation, with the demo video poster, package highlights, and the promotional price.
-- **Threads** — three posts rendered through the Threads embed script.
-- **Tech Stack** — frontend, backend, database, and tools & deployment groups, each with a mark per technology.
-- **Progress** (`#progress`) — two cards. freeCodeCamp shows total points and a rolling-year activity graph; GitHub shows the year's contribution count and its calendar-year graph. Both link to the matching profile.
-- **Footer** — GitHub, email, LinkedIn, Instagram, Threads, and the current year.
+- **Hero** (`#top`) — headline, short intro, "Let's connect" (LinkedIn) and "View CV", with the profile photo on the right.
+- **Quick facts** — GitHub contributions (from the snapshot), internships, years of fullstack work.
+- **Marquee** — two rows of technologies moving in opposite directions.
+- **Selected work** (`#work`) — three wireframe case-study cards until real projects are written up.
+- **Experience** (`#experience`) — newest-first rows: Outlier, Mercor, freelance, Solutif, Bintang Pelajar.
+- **Services** (`#services`) — the Fastwork AI chatbot offer, with the demo video loaded only after Play.
+- **Building in public** (`#progress`) — GitHub activity for the last 26 weeks, the grouped tech stack, and a card cycling through Threads posts.
+- **Contact** (`#contact`) — email and social icon links, plus the footer.
 
 ## Behaviour
 
-- The theme toggle in the header switches light and dark, stores the choice under `portfolio-theme`, and animates the change with a circular view transition where the browser supports it.
-- Mobile navigation opens from the header, closes on Escape, and returns focus to the toggle button.
-- Hero elements enter on load; each section reveals once on scroll. Stack groups add restrained hover feedback.
-- Images show a skeleton while loading and a text fallback if they fail to load.
-- The service media shows a poster image and only loads the privacy-friendly YouTube embed after the play button is pressed.
-- Threads embeds track their own load state and fall back to a plain "View on Threads" link.
-- The progress graphs shade each day by its activity intensity — freeCodeCamp derives the intensity from solved challenges, GitHub ships its own four levels. Each graph scrolls horizontally on narrow screens and shows when its snapshot was taken.
-- A skip link jumps straight to the introduction.
+- The theme toggle switches light and dark, stores the choice under `portfolio-theme`, and reveals the new theme with a circular view transition. An inline script applies the stored theme before first paint.
+- The nav pill turns solid after 80px of scroll and a sliding highlight follows the section in view. On mobile it collapses into a menu that closes on Escape and returns focus.
+- Hero words enter with a CSS blur-and-rise, so they paint without JavaScript. Section titles, cards and rows reveal once on scroll with Motion; Lenis smooths scrolling. `prefers-reduced-motion` turns all of it off.
+- Images show a shimmer while loading and a text fallback if they fail.
 
 ## Stack
 
-Next.js App Router, TypeScript, Tailwind CSS, Motion, Phosphor Icons, and simple-icons, with Radix and lucide behind the UI primitives. Deployed with Wrangler to Cloudflare Workers.
-
-At runtime the page loads the Threads embed script from `threads.com` and the Cloudflare Web Analytics beacon from `static.cloudflareinsights.com`. Both fonts and images are served from the Worker itself, and Satoshi ships as self-hosted `woff2` through `next/font/local` (no request to Fontshare).
+Next.js App Router (static export), TypeScript, Bun, Tailwind CSS 4 with shadcn/ui conventions, Motion, Lenis, Phosphor Icons and simple-icons. Deployed with Wrangler to Cloudflare Workers static assets. The only third-party runtime request is the Cloudflare Web Analytics beacon; fonts and images are served from the Worker.
 
 ## Files
 
 - `next.config.ts`: static export (`output: 'export'`) and `images.unoptimized`, because a static export has no image optimizer.
 - `wrangler.jsonc`: Worker name and the `out/` assets directory, with `404-page` not-found handling.
-- `src/app/page.tsx`: page composition, reveal animations, and the experience, Threads, and tech stack sections.
+- `src/app/page.tsx`: page composition. `src/components/site/*`: one component per section, plus `reveal.tsx` (scroll reveals), `smooth-scroll.tsx` (Lenis) and `media.tsx` (image with shimmer).
+- `src/lib/site.ts`: links, experience, service, Threads quotes and stack content.
 - `src/app/layout.tsx`: metadata, the canonical URL, the JSON-LD `@graph` (Person, WebSite, ProfilePage, Service), the self-hosted font class, and the Web Analytics beacon.
-- `src/app/fonts.ts`, `src/app/fonts/*.woff2`: Satoshi 400/500/700 loaded with `next/font/local`, preloaded and paired with a size-adjusted Arial fallback.
+- `src/app/fonts.ts`: Bricolage Grotesque, Inter and JetBrains Mono through `next/font/google`, downloaded at build and self-hosted.
 - `src/app/opengraph-image.tsx`: the 1200×630 social card, generated at build time into `out/opengraph-image` and referenced by `og:image` and `twitter:image`.
 - `src/app/robots.ts`, `src/app/sitemap.ts`: generated `robots.txt` and `sitemap.xml`. `lastmod` comes from the newest progress snapshot, so it stops moving on deploys that change nothing.
 - `src/app/globals.css`: window frame, light and dark variables, responsive sections, skeleton styles, and the hero's CSS entrance (so above-the-fold content paints without JavaScript).
 - `public/_headers`: browser caching for `/_next/static/*`, `/images/*`, and the extensionless OG image, which needs an explicit `Content-Type`.
 - `src/components/ui/animated-theme-toggler.tsx`: theme toggle.
 - `src/components/ui/button.tsx`, `dialog.tsx`: shadcn/Radix primitives kept for reuse; nothing imports them yet.
-- `src/lib/portfolio.ts`: project, skill, and certification data. The page renders the skill groups.
 - `src/lib/utils.ts`: class name helper.
 - `scripts/optimize-images.mjs`: converts the source PNGs into the WebP files that ship.
 - `scripts/lib/snapshot.mjs`: shared write-and-fallback plumbing for the snapshot scripts.
@@ -107,7 +102,7 @@ At runtime the page loads the Threads embed script from `threads.com` and the Cl
 
 ## Content
 
-The name, introduction, profile photo, chatbot preview, experience entries, and the CV PDF come from the owner's material. `src/lib/portfolio.ts` still holds longer project write-ups and the certification list, which the current design does not render.
+The name, introduction, profile photo, chatbot preview, experience entries, and the CV PDF come from the owner's material. Selected work is a wireframe for now; the longer project write-ups and certification list from v1 live on the `legacy/v1` branch.
 
 The footer year is baked into the HTML at build time, so it refreshes on the next deploy rather than in the browser.
 

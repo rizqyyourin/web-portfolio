@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { satoshi } from './fonts';
+import { display, mono, sans } from './fonts';
 
 const SITE_URL = 'https://yourin.my.id';
 const TITLE = 'Ahmad Rizqy Yourin: Fullstack Developer';
@@ -10,6 +10,8 @@ const DESCRIPTION = 'Fullstack developer in Jakarta building thoughtful interfac
 // yourin.my.id, so the beacon is written into the HTML instead of relying on the zone's
 // automatic injection.
 const ANALYTICS_TOKEN = '9d7b9b3c3fed4a20b79c90746e7829bc';
+
+const THEME_INIT = `try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
 
 const PROFILES = [
   'https://github.com/rizqyyourin',
@@ -106,8 +108,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={satoshi.variable}>
+    <html lang="en" data-theme="light" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        {/* Applies the stored theme before first paint, so a dark-mode visitor never sees a light flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

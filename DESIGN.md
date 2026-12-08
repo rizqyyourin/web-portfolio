@@ -1,15 +1,11 @@
-# Portfolio visual direction
+# Portfolio visual direction (v2)
 
-Direction comes from the user's supplied portfolio reference on September 16, 2026. The reference replaces the previous fullscreen scroll journey.
+Approved by the owner on December 8, 2026 from the redesign canvas. The previous macOS-window design is kept on the `legacy/v1` branch.
 
-- Identity: a personal portfolio in a rounded macOS-inspired window, with a personal profile photo in the right side of the hero.
-- Personality: quiet, straightforward, spacious, and personal.
-- Palette: warm gray outer canvas, white window, olive-charcoal text, pale blue hero, neutral Threads placeholders, and a muted sage accent for the service card's discount and feature checks. Dark mode preserves these surface relationships.
-- Typography: Satoshi adds a warm geometric voice that suits the personal, macOS-inspired frame without disturbing its quiet hierarchy. Headings use medium weight and restrained size; body copy remains readable on mobile, with Arial/Helvetica as fallbacks.
-- Composition: macOS traffic lights and compact navigation; two-column introduction; a single two-column card pairing a centered open-for-opportunity note with a newest-first experience timeline, split by a full-height center divider; a full-width Fastwork service card with a video poster, package bullets, and a promotional price; three tall Threads slots; centered tech stack heading and grouped skills; progress cards for freeCodeCamp points and GitHub contributions, each with a year-long activity graph; a centered contact card with email and LinkedIn actions, which the Contact link scrolls to; a minimal footer.
-- Whitespace: generous separation between sections, especially before the tech stack, follows the reference's reading rhythm.
-- Shape: rounded outer frame and hero, smaller radii on content previews, pill-shaped hero actions. Shadow only separates the outer frame and primary action from their surfaces.
-- Icons: small send, document, theme and social symbols clarify actions. Traffic lights reproduce the user's explicit macOS reference, as a single home link rather than fake window controls.
-- Motion: slow, staggered hero entrance; one-time experience and tech-stack reveals on scroll; a smooth mobile-menu transition; restrained hover feedback; and smooth anchor scrolling.
-- Content: supplied name, introduction, profile photo, and experience entries. Existing verified skills and contact destinations are retained. Screenshots, project URLs, and Threads posts remain clearly labeled placeholders until supplied. The progress cards read freeCodeCamp and GitHub snapshots baked at build time, matching the surface palette rather than each service's own colors.
-- Dials: ENERGY 1 / RHYTHM 2 / MOTION 1.
+- Identity: big expressive type does the talking; the photo sits beside it, not inside a frame.
+- Palette: warm neutral ground `#EAE9E5`, near-black ink `#0B0C0F`, one orange accent `#FF4D00`. A dark "inverse" block (featured stat, GitHub card, contact) anchors the page. Dark mode keeps the same relationships.
+- Typography: Bricolage Grotesque for headlines (tight negative tracking), Inter for body, JetBrains Mono for small uppercase labels. All self-hosted through `next/font`.
+- Composition: floating pill nav; two-column hero (headline, intro and actions left, photo right, top and bottom aligned); a compact stat strip; a two-row tech marquee; Selected work (wireframe until case studies exist); Experience as large rows; the Fastwork service card; "Building in public" (GitHub, tech stack, rotating Threads posts); a dark contact block with icon links.
+- Copy: less is more. No status pills or badges, icon-first buttons with short labels ("Let's connect", "View CV").
+- Shape: pill buttons, 16–32px radii, soft surface fills, thin lines, generous whitespace.
+- Motion: calm but constant. Hero words blur and rise in (CSS, so it paints before hydration); section titles rise word by word; cards reveal on scroll; stat counters tick up; the marquee loops and pauses on hover; experience rows fill and roll their label on hover; the Threads card cycles posts; Lenis smooths scrolling; the theme toggle keeps its circular view-transition reveal. Everything respects `prefers-reduced-motion`.

@@ -35,7 +35,7 @@ export function ThreadsCard({ quotes, profileUrl }: { quotes: Quote[]; profileUr
 
   return (
     <article
-      className="flex h-full flex-col gap-5 rounded-3xl bg-accent p-8 text-accent-ink transition-transform duration-500 hover:-translate-y-1"
+      className="flex h-full flex-col gap-5 rounded-3xl bg-accent p-[22px] text-accent-ink md:p-8 transition-transform duration-500 hover:-translate-y-1"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -46,7 +46,7 @@ export function ThreadsCard({ quotes, profileUrl }: { quotes: Quote[]; profileUr
         <span className="text-sm font-semibold">@rizqyyourin</span>
         <ThreadsLogo size={18} className="ml-auto" aria-label="Threads" />
       </div>
-      <div className="relative min-h-[124px]" aria-live="polite">
+      <div className="relative min-h-[110px] md:min-h-[124px]" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.a
             key={quote.url}
@@ -57,7 +57,7 @@ export function ThreadsCard({ quotes, profileUrl }: { quotes: Quote[]; profileUr
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             exit={reduce ? undefined : { opacity: 0, y: -10, filter: 'blur(6px)' }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="block font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em]"
+            className="block font-display text-[23px] font-semibold md:text-[26px] leading-[1.15] tracking-[-0.02em]"
           >
             {quote.text}
           </motion.a>

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { List, X } from '@phosphor-icons/react';
+import { DownloadSimple, List, X } from '@phosphor-icons/react';
 import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler';
-import { navLinks } from '@/lib/site';
+import { navLinks, RESUME_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 /** Floating pill navigation: turns solid once the page scrolls, and a sliding pill marks the
@@ -43,15 +43,51 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-4 sm:top-4">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto fixed inset-0 flex flex-col bg-inverse px-5 pt-28 pb-8 text-inverse-ink sm:hidden"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col">
+              {navLinks.map((link, index) => (
+                <motion.a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 + index * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn('border-b border-inverse-line px-1 py-4 font-display text-[44px] font-bold leading-none tracking-[-0.04em]', active === link.id && 'text-accent')}
+                >
+                  {link.label}
+                </motion.a>
+              ))}
+            </nav>
+            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="press mt-auto flex h-14 items-center justify-center gap-2 rounded-full bg-accent font-semibold text-accent-ink">
+              <DownloadSimple size={18} weight="bold" aria-hidden="true" />
+              View CV
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <nav
         aria-label="Main navigation"
         className={cn(
-          'pointer-events-auto relative flex items-center gap-1 rounded-full border py-1.5 pr-1.5 pl-5 transition-all duration-500',
-          scrolled ? 'border-line bg-[var(--nav)] shadow-[0_8px_30px_rgb(0_0_0/0.08)] backdrop-blur-xl' : 'border-transparent bg-transparent',
+          'pointer-events-auto relative flex items-center gap-1 rounded-full border py-1.5 pr-1.5 pl-5 transition-all duration-500 max-sm:w-full',
+          open
+            ? 'border-inverse-line bg-inverse text-inverse-ink'
+            : scrolled
+              ? 'border-line bg-[var(--nav)] shadow-[0_8px_30px_rgb(0_0_0/0.08)] backdrop-blur-xl'
+              : 'border-transparent bg-transparent max-sm:border-line max-sm:bg-[var(--nav)] max-sm:backdrop-blur-xl',
         )}
       >
-        <a href="#top" aria-label="Back to top" className="mr-3 font-display text-lg font-bold tracking-[-0.02em]">
+        <a href="#top" aria-label="Back to top" className="mr-3 font-display text-lg font-bold tracking-[-0.02em] max-sm:mr-auto">
           yourin<span className="text-accent">.</span>
         </a>
         <div className="hidden items-center gap-1 sm:flex">
@@ -64,11 +100,11 @@ export function Nav() {
             </a>
           ))}
         </div>
-        <AnimatedThemeToggler className="ml-1 grid size-10 place-items-center rounded-full border border-line" />
+        <AnimatedThemeToggler className={cn('ml-1 grid size-11 place-items-center rounded-full border sm:size-10', open ? 'border-inverse-line' : 'border-line')} />
         <button
           ref={menuButton}
           type="button"
-          className="ml-1 grid size-10 place-items-center rounded-full border border-line sm:hidden"
+          className={cn('ml-1 grid size-11 place-items-center rounded-full sm:hidden', open ? 'bg-inverse-ink text-inverse' : 'bg-ink text-canvas')}
           aria-label={`${open ? 'Close' : 'Open'} navigation menu`}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -76,24 +112,6 @@ export function Nav() {
         >
           {open ? <X size={18} /> : <List size={18} />}
         </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              id="mobile-navigation"
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-line bg-card p-2 shadow-xl sm:hidden"
-            >
-              {navLinks.map(link => (
-                <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 font-medium hover:bg-chip">
-                  {link.label}
-                </a>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </nav>
     </header>
   );

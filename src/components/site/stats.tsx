@@ -23,18 +23,18 @@ type Stat = { value: number; suffix?: string; label: [string, string]; featured?
 
 export function Stats({ stats }: { stats: Stat[] }) {
   return (
-    <section aria-label="Quick facts" className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2 pb-14">
+    <section aria-label="Quick facts" className="grid grid-cols-3 gap-1.5 pt-4 pb-10 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:gap-2 md:pt-0 md:pb-14">
       {stats.map(stat => (
         <div
           key={stat.label.join(' ')}
-          className={cn('rise-in flex items-center gap-3.5 rounded-2xl px-5 py-4', stat.featured ? 'bg-inverse text-inverse-ink' : 'bg-surface')}
+          className={cn('rise-in flex flex-col items-start gap-2 rounded-2xl px-3 py-3.5 md:flex-row md:items-center md:gap-3.5 md:px-5 md:py-4', stat.featured ? 'bg-inverse text-inverse-ink' : 'bg-surface')}
           style={{ animationDelay: '0.85s' }}
         >
-          <p className="font-display text-[40px] font-bold leading-none tracking-[-0.04em]">
+          <p className="font-display text-[30px] font-bold md:text-[40px] leading-none tracking-[-0.04em]">
             <Counter to={stat.value} />
             {stat.suffix && <span className={stat.featured ? 'text-accent' : undefined}>{stat.suffix}</span>}
           </p>
-          <p className={cn('label leading-[1.4]', stat.featured ? 'text-inverse-muted' : 'text-muted')}>
+          <p className={cn('label text-[9.5px] leading-[1.35] md:text-[11px] md:leading-[1.4]', stat.featured ? 'text-inverse-muted' : 'text-muted')}>
             {stat.label[0]}<br />{stat.label[1]}
           </p>
         </div>

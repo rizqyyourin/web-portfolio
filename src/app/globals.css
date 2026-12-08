@@ -122,3 +122,9 @@ h1, h2, h3, p { margin: 0; }
 
 /* Scroll reveals rely on Motion's inline opacity:0. Without JavaScript they would never show. */
 @media (scripting: none) { [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; } }
+
+/* Sideways swipe rows on phones scroll without a visible bar; the dots under them show position. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

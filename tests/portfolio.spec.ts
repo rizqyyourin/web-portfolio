@@ -274,3 +274,14 @@ test('entrance and scroll reveals finish with readable content', async ({ page }
   await page.locator('.stack-group').first().scrollIntoViewIfNeeded();
   await expect(page.locator('.stack-group').first()).toHaveCSS('opacity', '1');
 });
+
+test('contact section offers email and LinkedIn and the Contact link scrolls to it', async ({ page }) => {
+  await page.goto('/');
+
+  const section = page.locator('#contact');
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '#contact');
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByRole('heading', { name: "Let's work together" })).toBeVisible();
+  await expect(section.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:rizqyyourin6@gmail.com');
+  await expect(section.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/rizqyyourin');
+});

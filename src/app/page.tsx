@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { ComponentType, CSSProperties } from 'react';
 import Image, { type ImageProps } from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Briefcase, Check, Code, Database, DownloadSimpleIcon, EnvelopeSimpleIcon, GithubLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, List, PaperPlaneTilt, Play, Stack, ThreadsLogoIcon, Wrench, X } from '@phosphor-icons/react';
-import { SiCodeigniter, SiCss, SiCursor, SiDocker, SiEslint, SiFreecodecamp, SiGit, SiGithubcopilot, SiGithubactions, SiGo, SiHtml5, SiJavascript, SiKubernetes, SiLaravel, SiMysql, SiNextdotjs, SiNodedotjs, SiNuxt, SiOpencode, SiPhp, SiPostgresql, SiPostman, SiReact, SiRedis, SiSocket, SiSwagger, SiTypescript, SiVuedotjs } from '@icons-pack/react-simple-icons';
+import { ArrowRight, ArrowUpRight, Briefcase, Check, Code, Database, DownloadSimpleIcon, EnvelopeSimpleIcon, GithubLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, List, PaperPlaneTilt, Play, PlugsConnected, Stack, ThreadsLogoIcon, TerminalWindow, Wrench, X } from '@phosphor-icons/react';
+import { SiCodeigniter, SiCss, SiCursor, SiDocker, SiEslint, SiFreecodecamp, SiGit, SiGithubactions, SiGo, SiHtml5, SiJavascript, SiKubernetes, SiLaravel, SiMysql, SiNextdotjs, SiNodedotjs, SiNuxt, SiOpenapiinitiative, SiOpencode, SiPhp, SiPostgresql, SiPostman, SiReact, SiRedis, SiSocket, SiTypescript, SiVuedotjs } from '@icons-pack/react-simple-icons';
 import { skills } from '@/lib/portfolio';
 import { freeCodeCamp } from '@/lib/freecodecamp';
 import { githubContributions } from '@/lib/github';
@@ -15,6 +15,7 @@ const RESUME_URL = '/cv/CV ATS_Ahmad Rizqy Yourin_EN.pdf';
 const GITHUB_URL = 'https://github.com/rizqyyourin';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/rizqyyourin';
 const INSTAGRAM_URL = 'https://www.instagram.com/rizqyyourin';
+const EMAIL_URL = 'mailto:rizqyyourin6@gmail.com';
 const THREADS_URL = 'https://www.threads.net/@rizqyyourin';
 type ExperienceItem = {
   role: string;
@@ -41,7 +42,7 @@ const services = [
   },
 ];
 type TechIcon = ComponentType<{ size?: number; color?: string }>;
-const techIcons: Record<string, TechIcon> = { HTML5: SiHtml5, CSS3: SiCss, JavaScript: SiJavascript, TypeScript: SiTypescript, 'React.js': SiReact, 'Vue.js': SiVuedotjs, 'Next.js': SiNextdotjs, 'Nuxt.js': SiNuxt, PHP: SiPhp, Go: SiGo, Laravel: SiLaravel, 'CodeIgniter 3': SiCodeigniter, 'Node.js': SiNodedotjs, MySQL: SiMysql, PostgreSQL: SiPostgresql, Redis: SiRedis, Docker: SiDocker, Kubernetes: SiKubernetes, ESLint: SiEslint, Postman: SiPostman, 'REST API': SiSwagger, WebSocket: SiSocket, Git: SiGit, 'CI/CD': SiGithubactions, Mockoon: SiSwagger, 'VS Code': SiGithubcopilot, Cursor: SiCursor, Opencode: SiOpencode };
+const techIcons: Record<string, TechIcon> = { HTML5: SiHtml5, CSS3: SiCss, JavaScript: SiJavascript, TypeScript: SiTypescript, 'React.js': SiReact, 'Vue.js': SiVuedotjs, 'Next.js': SiNextdotjs, 'Nuxt.js': SiNuxt, PHP: SiPhp, Go: SiGo, Laravel: SiLaravel, 'CodeIgniter 3': SiCodeigniter, 'Node.js': SiNodedotjs, MySQL: SiMysql, PostgreSQL: SiPostgresql, Redis: SiRedis, Docker: SiDocker, Kubernetes: SiKubernetes, ESLint: SiEslint, Postman: SiPostman, 'REST API': SiOpenapiinitiative, WebSocket: SiSocket, Git: SiGit, 'CI/CD': SiGithubactions, Mockoon: PlugsConnected, 'VS Code': TerminalWindow, Cursor: SiCursor, Opencode: SiOpencode };
 const stackGroups = [
   { title: 'Frontend', icon: Code, items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React.js', 'Vue.js', 'Next.js', 'Nuxt.js'] },
   { title: 'Backend', icon: Stack, items: ['PHP', 'Go', 'Laravel', 'CodeIgniter 3', 'Node.js', 'REST API', 'WebSocket'] },
@@ -287,7 +288,7 @@ export default function Home() {
       <header className="site-header">
         <a className="traffic-lights" href="#about" aria-label="Back to introduction"><span /><span /><span /></a>
         <nav className="desktop-navigation" aria-label="Main navigation">
-          <a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer">My CV</a><a href="mailto:rizqyyourin6@gmail.com">Contact</a>
+          <a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer">My CV</a><a href="#contact">Contact</a>
         </nav>
         <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={`${menuOpen ? 'Close' : 'Open'} navigation menu`} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
           {menuOpen ? <X size={19} /> : <List size={20} />}
@@ -295,7 +296,7 @@ export default function Home() {
         <AnimatedThemeToggler />
         <AnimatePresence initial={false}>
           {menuOpen && <motion.nav id="mobile-navigation" className="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} inert={!menuOpen} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>My CV</a><a href="mailto:rizqyyourin6@gmail.com" onClick={() => setMenuOpen(false)}>Contact</a>
+            <a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href={RESUME_URL} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>My CV</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
           </motion.nav>}
         </AnimatePresence>
       </header>
@@ -304,7 +305,7 @@ export default function Home() {
         <section className="hero" id="about" aria-labelledby="intro-title" tabIndex={-1}>
           <div className="hero-copy"> 
             <h1 id="intro-title" className="reveal-up" style={{ animationDelay: '0.12s' }}>Ahmad Rizqy Yourin</h1>
-            <p className="reveal-up" style={{ animationDelay: '0.32s' }}>Computer Engineering graduate from Diponegoro University with 1+ years of experience in Fullstack development websites.</p>
+            <p className="reveal-up" style={{ animationDelay: '0.32s' }}>Computer Engineering graduate from Diponegoro University with 1+ years of experience in fullstack web development.</p>
             <p className="reveal-up" style={{ animationDelay: '0.52s' }}>Experienced in both monolith and microservices systems, with strong adaptability, problem-solving, and collaboration skills.</p>
             <div className="hero-actions reveal-up" style={{ animationDelay: '0.72s' }}>
               <a className="button button-primary" href={LINKEDIN_URL} target="_blank" rel="noreferrer"><PaperPlaneTilt size={16} />Let&apos;s connect</a>
@@ -353,7 +354,7 @@ export default function Home() {
         </section>
 
         <section className="stack-section" aria-labelledby="stack-title">
-          <motion.div className="stack-heading" {...scrollReveal()}><h2 id="stack-title">Tech Stack</h2><p>Tech stack I&apos;ve experienced and been using with</p></motion.div>
+          <motion.div className="stack-heading" {...scrollReveal()}><h2 id="stack-title">Tech Stack</h2><p>Tools and technologies I work with</p><p className="stack-swipe-hint" aria-hidden="true">Swipe to see all four groups <ArrowRight size={13} /></p></motion.div>
           <div className="stack-panel">{stackGroups.map(({ title, icon: Icon, items }, index) => <motion.article className="stack-group" key={title} {...scrollReveal(index * 0.13)} whileHover={{ y: -4, transition: { duration: 0.36 } }}><div className="stack-group-heading"><span className="stack-group-icon"><Icon size={18} weight="regular" /></span><div><h3>{title}</h3><p>{items.length} technologies</p></div></div><ul>{items.map(name => { const TechIcon = techIcons[name]; return <li key={name}><span className="tech-mark" aria-hidden="true">{TechIcon ? <TechIcon size={15} /> : name.slice(0, 2)}</span><span>{name}</span></li>; })}</ul></motion.article>)}</div>
         </section>
 
@@ -363,6 +364,16 @@ export default function Home() {
             <ProgressPanel icon={SiFreecodecamp} platform="freeCodeCamp" metric={freeCodeCamp.points} metricLabel="total points" href={`https://www.freecodecamp.org/${freeCodeCamp.username}`} activity={freeCodeCampActivity} updated={updatedLabel(freeCodeCamp.syncedAt)} delay={0.1} />
             <ProgressPanel icon={GithubLogoIcon} platform="GitHub" metric={githubContributions.contributions} metricLabel={`contributions in ${githubContributions.year}`} href={`https://github.com/${githubContributions.username}`} activity={githubActivity} updated={updatedLabel(githubContributions.syncedAt)} delay={0.18} />
           </div>
+        </section>
+        <section className="contact-section" id="contact" aria-labelledby="contact-title">
+          <motion.div className="contact-card" {...scrollReveal()}>
+            <h2 id="contact-title">Let&apos;s work together</h2>
+            <p>Open for fullstack roles and freelance projects. Send me an email or reach out on LinkedIn, and I&apos;ll get back to you.</p>
+            <div className="contact-actions">
+              <a className="button button-primary" href={EMAIL_URL}><EnvelopeSimpleIcon size={16} />Email me</a>
+              <a className="button button-secondary" href={LINKEDIN_URL} target="_blank" rel="noreferrer"><LinkedinLogoIcon size={16} />LinkedIn</a>
+            </div>
+          </motion.div>
         </section>
       </main>
 

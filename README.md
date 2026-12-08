@@ -29,16 +29,9 @@ bun run github:sync      # refresh only src/lib/github.ts
 
 `next.config.ts` sets `output: 'export'`, so `next build` writes a fully static site to `out/`. `wrangler.jsonc` publishes that directory as Workers static assets — there is no Worker script, so requests never execute code. Cloudflare bills static asset requests as free and unlimited, which is why this setup does not touch the Workers free-plan request quota.
 
-Production deploys run through **Workers Builds**, connected to this repository:
+Production deploys are manual: run `bun run deploy` from a machine where Wrangler is signed in (`bunx wrangler login`). It runs `bun run build` (which refreshes the progress snapshots first) and then `wrangler deploy`. The repository is not connected to Workers Builds and has no CI deploy, so merging to `main` publishes nothing on its own.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Build command | `bun run build` |
-| Deploy command | `npx wrangler deploy` |
-| Root directory | *(empty)* |
-
-Worker name in the Cloudflare dashboard must stay `web-portfolio` to match `wrangler.jsonc`. If a build fails on the lockfile, set the build variable `BUN_VERSION=1.4.2` to match `packageManager`.
+Worker name in the Cloudflare dashboard must stay `web-portfolio` to match `wrangler.jsonc`. Every deploy keeps its version in the dashboard, so a bad release can be rolled back there.
 
 ### Domain
 

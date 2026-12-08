@@ -13,32 +13,32 @@ const socials: { label: string; href: string; icon: ComponentType<{ size?: numbe
 
 export function Contact({ year }: { year: number }) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mt-24 rounded-t-[40px] bg-inverse px-8 pt-24 pb-8 text-inverse-ink">
+    <section id="contact" aria-labelledby="contact-title" className="mt-16 rounded-t-[32px] bg-inverse px-5 pt-14 pb-6 text-inverse-ink md:mt-24 md:rounded-t-[40px] md:px-8 md:pt-24 md:pb-8">
       <div className="mx-auto max-w-[1320px]">
-        <div className="flex flex-wrap items-end justify-between gap-10">
+        <div className="flex flex-wrap items-end justify-between gap-8 md:gap-10">
           <Reveal>
-            <p className="label mb-6 text-inverse-muted">Got a role or a project?</p>
-            <h2 id="contact-title" className="font-display text-[clamp(48px,7vw,104px)] font-bold leading-[0.92] tracking-[-0.05em]">
-              Let&apos;s build<br />something <span className="text-accent">good.</span>
+            <p className="label mb-4 text-inverse-muted md:mb-6">Got a role or a project?</p>
+            <h2 id="contact-title" className="font-display text-[clamp(46px,7vw,104px)] font-bold leading-[0.92] tracking-[-0.05em]">
+              Let&apos;s build<br className="max-md:hidden" /> something <span className="text-accent">good.</span>
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
-            <nav aria-label="Contact and social links" className="flex flex-wrap gap-3">
+          <Reveal delay={0.1} className="max-md:w-full">
+            <nav aria-label="Contact and social links" className="grid grid-cols-5 gap-2 md:flex md:flex-wrap md:gap-3">
               {socials.map(({ label, href, icon: Icon, primary }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
                   {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  className={`press grid size-[68px] place-items-center rounded-full transition-all duration-300 hover:-translate-y-1 ${primary ? 'bg-accent text-accent-ink' : 'border border-inverse-line hover:border-inverse-ink'}`}
+                  className={`press grid aspect-square place-items-center rounded-full md:size-[68px] transition-all duration-300 hover:-translate-y-1 ${primary ? 'bg-accent text-accent-ink' : 'border border-inverse-line hover:border-inverse-ink'}`}
                 >
-                  <Icon size={26} aria-hidden />
+                  <Icon size={24} aria-hidden />
                 </a>
               ))}
             </nav>
           </Reveal>
         </div>
-        <footer className="mt-24 flex flex-wrap justify-between gap-6 border-t border-inverse-line pt-7">
+        <footer className="mt-12 flex flex-wrap justify-between gap-3 border-t border-inverse-line pt-5 md:mt-24 md:gap-6 md:pt-7">
           <span className="label text-inverse-muted">© {year} Ahmad Rizqy Yourin</span>
           <span className="label text-inverse-muted">Jakarta · GMT+7</span>
         </footer>

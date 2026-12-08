@@ -4,6 +4,7 @@ import { SiDocker, SiGo, SiKubernetes, SiLaravel, SiMysql, SiNextdotjs, SiNodedo
 import { githubContributions } from '@/lib/github';
 import { GITHUB_URL, stackGroups, threadQuotes, THREADS_URL } from '@/lib/site';
 import { Reveal, SectionTitle } from './reveal';
+import { Swipe } from './swipe';
 import { ThreadsCard } from './threads-card';
 
 const DAY_MS = 86_400_000;
@@ -35,17 +36,17 @@ export function Building() {
   const days = recentWeeks();
   const activeDays = days.filter(day => day.level > 0).length;
   return (
-    <section id="progress" aria-labelledby="progress-title" className="pt-24 pb-10">
-      <div className="mb-10"><SectionTitle id="progress-title" muted="in public.">Building</SectionTitle></div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3">
-        <Reveal className="flex flex-col gap-5 rounded-3xl bg-inverse p-8 text-inverse-ink transition-transform duration-500 hover:-translate-y-1">
+    <section id="progress" aria-labelledby="progress-title" className="pt-16 md:pt-24 md:pb-10">
+      <div className="mb-5 md:mb-10"><SectionTitle id="progress-title" muted="in public.">Building</SectionTitle></div>
+      <Swipe className="max-md:items-start md:grid md:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] md:gap-3">
+        <Reveal className="flex flex-col gap-5 rounded-3xl bg-inverse p-[22px] text-inverse-ink md:p-8 transition-transform duration-500 hover:-translate-y-1">
           <div className="flex justify-between">
             <span className="label text-inverse-muted">GitHub · {githubContributions.year}</span>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="label group inline-flex items-center gap-1 text-inverse-muted hover:text-inverse-ink">
               Profile <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
-          <p className="font-display text-[56px] font-bold leading-none tracking-[-0.04em]">
+          <p className="font-display text-5xl font-bold md:text-[56px] leading-none tracking-[-0.04em]">
             {githubContributions.contributions} <span className="font-sans text-lg font-medium tracking-normal text-inverse-muted">contributions</span>
           </p>
           <div
@@ -66,7 +67,7 @@ export function Building() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08} className="flex flex-col gap-5 rounded-3xl bg-card p-8 transition-transform duration-500 hover:-translate-y-1">
+        <Reveal delay={0.08} className="flex flex-col gap-5 rounded-3xl bg-card p-[22px] transition-transform md:p-8 duration-500 hover:-translate-y-1">
           <span className="label text-muted">Tech stack</span>
           <div className="flex flex-col gap-4">
             {stackGroups.map(group => (
@@ -91,7 +92,7 @@ export function Building() {
         <Reveal delay={0.16} className="h-full">
           <ThreadsCard quotes={threadQuotes} profileUrl={THREADS_URL} />
         </Reveal>
-      </div>
+      </Swipe>
     </section>
   );
 }

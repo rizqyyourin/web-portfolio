@@ -9,75 +9,28 @@ export const contentType = 'image/png';
 
 const stack = ['Next.js', 'Laravel', 'Go', 'PostgreSQL'];
 
+// Mirrors the site: warm neutral ground, near-black ink, one orange accent, big tight type.
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          display: 'flex',
-          width: '100%',
-          height: '100%',
-          padding: 44,
-          background: '#eeedea',
-          fontFamily: 'sans-serif',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            width: '100%',
-            height: '100%',
-            padding: '58px 68px',
-            border: '1px solid #dededb',
-            borderRadius: 42,
-            background: '#ffffff',
-            boxShadow: '0 30px 80px -34px #25282040',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', gap: 10 }}>
-              <div style={{ width: 15, height: 15, borderRadius: 999, background: '#ff6057' }} />
-              <div style={{ width: 15, height: 15, borderRadius: 999, background: '#febc2e' }} />
-              <div style={{ width: 15, height: 15, borderRadius: 999, background: '#28c840' }} />
-            </div>
-            <div style={{ fontSize: 24, color: '#696c63', letterSpacing: '-0.2px' }}>yourin.my.id</div>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: 72, background: '#eae9e5', color: '#0b0c0f', fontFamily: 'sans-serif' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, letterSpacing: '-1px' }}>
+            yourin<span style={{ color: '#ff4d00' }}>.</span>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: 26, color: '#4f6b45', letterSpacing: '3px', textTransform: 'uppercase' }}>
-              Portfolio
-            </div>
-            <div style={{ marginTop: 18, fontSize: 84, color: '#303224', letterSpacing: '-3px', lineHeight: 1.05 }}>
-              Ahmad Rizqy Yourin
-            </div>
-            <div style={{ marginTop: 22, fontSize: 34, color: '#696c63', letterSpacing: '-0.8px' }}>
-              Fullstack Developer · Jakarta, Indonesia
-            </div>
+          <div style={{ display: 'flex', fontSize: 22, color: '#55565b', letterSpacing: '2px', textTransform: 'uppercase' }}>Jakarta · ID</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', fontSize: 112, fontWeight: 700, letterSpacing: '-5px', lineHeight: 0.98 }}>
+            I build fast,&nbsp;<span style={{ color: '#ff4d00' }}>solid</span>
           </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', gap: 12 }}>
-              {stack.map(item => (
-                <div
-                  key={item}
-                  style={{
-                    display: 'flex',
-                    padding: '10px 20px',
-                    border: '1px solid #dededb',
-                    borderRadius: 999,
-                    background: '#f7f7f4',
-                    color: '#303224',
-                    fontSize: 22,
-                  }}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', fontSize: 22, color: '#696c63' }}>Building thoughtful interfaces</div>
-          </div>
+          <div style={{ display: 'flex', fontSize: 112, fontWeight: 700, letterSpacing: '-5px', lineHeight: 0.98 }}>web apps.</div>
+          <div style={{ display: 'flex', marginTop: 28, fontSize: 32, color: '#3a3b40' }}>Ahmad Rizqy Yourin · Fullstack Developer</div>
+        </div>
+        <div style={{ display: 'flex', gap: 12 }}>
+          {stack.map(item => (
+            <div key={item} style={{ display: 'flex', padding: '10px 22px', borderRadius: 999, background: '#0b0c0f', color: '#eae9e5', fontSize: 22 }}>{item}</div>
+          ))}
         </div>
       </div>
     ),

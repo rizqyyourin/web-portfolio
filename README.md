@@ -53,7 +53,7 @@ Rolling back means deleting both custom domains and adding `A` records for `your
 - **Hero** (`#top`) — headline, short intro, "Let's connect" (LinkedIn) and "View CV", with the profile photo on the right.
 - **Quick facts** — GitHub contributions (from the snapshot), internships, years of fullstack work.
 - **Marquee** — two rows of technologies moving in opposite directions.
-- **Selected work** (`#work`) — three wireframe case-study cards until real projects are written up.
+- **Selected work** (`#work`) — Northwind Studio and Halcyon Capital (landings from the showroom repo, on their own subdomains), then a wireframe slot until the next case study (`work` in `src/lib/site.ts`).
 - **Experience** (`#experience`) — newest-first rows: Outlier, Mercor, freelance, Solutif, Bintang Pelajar.
 - **Services** (`#services`) — the Fastwork AI chatbot offer, with the demo video loaded only after Play.
 - **Building in public** (`#progress`) — GitHub activity for the last 26 weeks, the grouped tech stack, and a card cycling through Threads posts.

@@ -28,6 +28,31 @@ export const experience: ExperienceItem[] = [
 
 export const internshipCount = experience.filter(item => item.role.includes('Intern')).length;
 
+export type WorkItem = { title: string; kind: string; description: string; url: string; image: string; imageAlt: string; tags: string[] };
+
+// Selected work, in display order. The landings live in the showroom repo, one per subdomain;
+// the screenshots are copied from its public/previews.
+export const work: WorkItem[] = [
+  {
+    title: 'Northwind Studio',
+    kind: 'Landing page',
+    description: 'A friendly landing page for a creative studio in Jakarta, with an interactive brief picker, case studies and live counters.',
+    url: 'https://northwind.yourin.my.id',
+    image: '/images/work-northwind.webp',
+    imageAlt: 'Northwind Studio landing page hero: a wooden table in a bright studio under the headline "Every big idea starts at an empty table."',
+    tags: ['Next.js', 'Tailwind', 'Motion'],
+  },
+  {
+    title: 'Halcyon Capital',
+    kind: 'Landing page',
+    description: 'A quiet, dashboard-first page for a long-term private equity firm: performance chart, portfolio, track record and letters.',
+    url: 'https://halcyon.yourin.my.id',
+    image: '/images/work-halcyon.webp',
+    imageAlt: 'Halcyon Capital landing page hero: a dark green ribbon of light behind the headline "Patient capital, compounded quietly."',
+    tags: ['Next.js', 'Tailwind', 'Motion'],
+  },
+];
+
 export const service = {
   name: 'AI chatbot for your business website.',
   description: "Answers customer questions right on your site, captures leads, and hands the chat over to WhatsApp when it isn't sure.",
